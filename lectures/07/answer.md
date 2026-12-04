@@ -86,6 +86,21 @@ HTTP/2 401
 - どこまで進んだか：基礎 / 実装 / 発展1 / 発展2
 - やったこと：
 - 基礎の記録（動作・公開範囲・構成・月額試算。実装・発展1・発展2 は下の欄に書きます）：
+動作: 
+時刻:2026-12-04T09:33:54.604000+00:00　日本時間ではなく表される模様
+モデル: us.amazon.nova-lite-v1:0
+トークン数: totalTokens: 110
+実行時間: Duration: 2738.18 ms 
+公開範囲: 今のところは自分のアカウントでしか使えなくしている
+構成: 
+役割	AWS のサービス	定義している Terraform のファイル
+画面の配信（CDN）	Amazon CloudFront	simplechat/terraform/frontend_hosting.tf
+画面ファイルの保存	Amazon S3	simplechat/terraform/frontend_hosting.tf、frontend_upload.tf
+利用者の認証	Amazon Cognito	simplechat/terraform/cognito.tf
+API の入口	Amazon API Gateway	simplechat/terraform/api_gateway.tf
+アプリの処理	AWS Lambda（Python）	simplechat/terraform/lambda.tf、simplechat/lambda/index.py
+回答の生成	Amazon Bedrock（Amazon Nova Lite）	simplechat/terraform/lambda.tf（呼び出す権限とモデル ID）
+ログ	Amazon CloudWatch Logs	simplechat/terraform/lambda.tf
 - AI ツールを使った箇所と、自分で確かめた範囲：
 - 気づき・疑問：
 
